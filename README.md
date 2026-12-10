@@ -8,7 +8,9 @@ The way I work is the same in every project here: ask one clear question, build 
 
 ## What I'm working on now
 
-**[Sports market maker](https://github.com/akilatrades/sports-market-maker):** a market-making strategy for Kalshi's sports markets, built from my NBA and NFL player-prop models and a season of tests whose rules were written down before the data was downloaded. The models know things the price doesn't (NBA: t = 13.8 alongside the price), but buying their picks at the ask lost 0.9¢ a contract after the spread and fee, and so did weather and parlays. What paid was the other side of the book: resting "no" orders against retail "yes" buyers made 1.65¢ a contract with no model, and 2.9¢ (t = 6.1) with the model used only to skip orders it rates as losers, consistent across both halves of the season and every price level. A scan of 274 Kalshi series found the same pattern in NFL props and a few other markets, and its opposite in game-winner markets. Nine paper ledgers run live through 2026-27 with their pass criteria fixed in advance; nothing is traded with money until they pass.
+**[Sports market maker](https://github.com/akilatrades/sports-market-maker):** a market-making strategy for Kalshi's sports markets, built from my NBA and NFL player-prop models. In a replay of the 2025–26 season, resting "no" orders against retail "yes" buyers made 2.9¢ a contract (t = 6.1) with the model used only to skip bad lines, while buying the model's picks at the ask lost 0.9¢. I took it live with real money under small fixed limits from October to the end of November 2026: three bots, about 1,750 contracts in the first month, **+$3.04 after fees, statistically zero**. The most useful finding was the gap: on live NBA fills, "no" won 4.3 percentage points less often than the replay assumed, a gap larger than the whole simulated edge. I stopped the bots on 30 November and wrote down why.
+
+**Now:** a stricter research process in private repositories. Every rule is written down before it is run, scored out of sample on markouts (how the price moves after a fill), and counted toward one Holm-adjusted family of tests (48 so far). It covers every Kalshi category, Fed decision markets against Polymarket, Polymarket US and Kalshi 15-minute crypto against Coinbase, weather, and a machine-learning pilot for passive orders. Two cells passed a first screen on paper and one survived the follow-up checks; it now needs real order-book data to pass a queue test. Nothing has passed a forward test yet, and I don't trade a rule until one does.
 
 ## Projects
 
@@ -16,11 +18,13 @@ The way I work is the same in every project here: ask one clear question, build 
 
 | Project | The question | What I found |
 |---|---|---|
-| [Sports market maker](https://github.com/akilatrades/sports-market-maker) | Where is the edge in Kalshi's sports markets, and for whom? | Not in forecasting: model picks lost 0.9¢/contract at the ask. In liquidity provision: resting "no" orders made 2.9¢/contract (t = 6.1) with the model as a filter; scan of 274 series; nine live paper ledgers |
+| [Sports market maker](https://github.com/akilatrades/sports-market-maker) | Where is the edge in Kalshi's sports markets, and for whom? | Not in forecasting: model picks lost 0.9¢/contract at the ask. In liquidity provision: resting "no" orders made 2.9¢/contract in replay (t = 6.1). Live for six weeks with real money: about break-even, and live fills were 4.3 points worse than the replay; stopped and documented |
+| [Prop-ladder arbitrage screen](https://github.com/akilatrades/prediction-market-arbitrage-research) | Do Kalshi's player-stat thresholds ever price inconsistently enough to lock in a profit? | 597,797 price pairs, 7 gross inversions, none positive after fees at one contract; no arbitrage to fund |
 | [NBA prop model](https://github.com/akilatrades/sports-market-maker/blob/main/docs/nba-model.md) | Can a model price NBA player props well? | Calibrated within half a point on a holdout season. Its repository became the project above (renamed); the model lives there as `markets/nba` |
 | [NFL prop model](https://github.com/akilatrades/sports-market-maker/blob/main/docs/nfl-model.md) | Can a transparent model price NFL player props well? | Calibrated within ~1 point over 125,803 walk-forward predictions. Merged into the project above as `markets/nfl`; the original repository, [nfl-parlay-model](https://github.com/akilatrades/nfl-parlay-model), is archived |
 | [Same-game parlay pricing](https://github.com/akilatrades/nfl-sgp-correlation) | How wrong is a parlay priced as if its legs were independent? | A QB's yards over and his top receiver's yards over hit together 1.33x as often as independence implies (fair +265, not +385); the correction held on seasons it hadn't seen |
 | [NFL projection analysis](https://github.com/akilatrades/nfl-dfs-projection-analysis) | How do my weekly projections hold up against real results? | Monte Carlo lineup simulations, with pre-game inputs saved and reviewed against the results |
+| [Apex Legends esports model](https://github.com/akilatrades/apex-algs-model) | Can team strength in a 20-team battle royale be rated from finishing orders? | Plackett-Luce ratings with regional shrinkage over 665 validated pro games, a championship simulator checked against closed-form answers, and each model extension kept only if it improved held-out games |
 
 ### Trading, risk and statistics
 
@@ -48,7 +52,7 @@ The way I work is the same in every project here: ask one clear question, build 
 
 ## Tools
 
-Python (pandas, NumPy, SciPy, scikit-learn), SQL (SQLite, PostgreSQL, MySQL), Excel, Power BI, Tableau, Git, pytest and GitHub Actions. Methods I use most: walk-forward testing, calibration (Brier score, log loss), Monte Carlo simulation, bootstrap intervals and regression.
+Python (pandas, NumPy, SciPy, scikit-learn), SQL (SQLite, PostgreSQL, MySQL), Excel, Power BI, Tableau, Git, pytest and GitHub Actions. Methods I use most: walk-forward testing and pre-registration, calibration (Brier score, log loss), Monte Carlo simulation, bootstrap and game-clustered intervals, multiple-testing correction (Holm), regression, and market microstructure measurement (markouts, adverse selection, queue position).
 
 ## What I'm looking for
 
