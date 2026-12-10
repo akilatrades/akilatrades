@@ -1,8 +1,8 @@
 # Akila Juan
 
-**Quantitative research analyst · trading, probability and pricing models · Houston, TX**
+**Quantitative research · trading · sports analytics · Houston, TX**
 
-I'm a research analyst with a real passion for trading and for figuring out what the numbers are actually saying: probabilities, expected value, and how often things really happen compared with what the price implies. I spent my career so far in professional research and analytics, and I trade futures on a funded account under strict risk limits. Most of my own time now goes into building and testing pricing models for sports and prediction markets, and projects on physical commodity markets: how crude is priced, stored, shipped, hedged and reconciled.
+I'm a quantitative researcher with a year and a half of petrochemical industry research and hands-on work building pricing models, automated trading systems and risk models in Python and SQL. Most of my time now goes into sports and prediction markets: pricing player props and crypto contracts, running trading systems with real money under hard risk limits, and finding out whether a backtested edge survives real fills. I also build projects on energy and physical commodity markets.
 
 The way I work is the same in every project here: ask one clear question, build the simplest model that can answer it, test it only on data it has never seen, and report the result honestly, even when the answer is "there's no edge."
 
@@ -45,18 +45,19 @@ The way I work is the same in every project here: ask one clear question, build 
 
 ## Professional experience
 
-- **Research Analyst, Phillip Townsend Associates (2025–2026).** Benchmarked the operating and cost performance of polyolefins plants against industry peer groups. Validated and reconciled large client datasets and presented findings to client teams.
-- **Proprietary futures trader (2024–present).** Trade crude oil and gold futures on a funded account under hard daily loss and drawdown limits. I've also traded event contracts on Kalshi.
-- **Data scientist, freelance and academic (2021–2024).** Regression and classification models, SQL data pipelines and Power BI and Tableau dashboards.
-- **B.S. Computer Information Systems, Data Science,** University of Houston–Victoria.
+- **Quantitative Researcher, Sports Analytics and Trading, independent (Oct 2026 – present).** Built and ran three automated trading systems on Kalshi from a Linux cloud server: 85,000+ reconciled orders under account-wide loss limits, a kill switch and 1,000+ automated tests. When live fills broke even against a replayed edge, traced the gap to queue position and adverse selection using 10-level order-book data, then moved every new idea to pre-registered pass bars, walk-forward holdouts and Holm correction.
+- **Research Analyst, Phillip Townsend Associates, Houston (Apr 2025 – Oct 2026).** Benchmarked polyolefins (polyethylene, polypropylene) plant costs and operating performance against industry peers, and presented findings to client leadership after validating and reconciling large client datasets.
+- **B.S. Computer Information Systems, Data Science,** University of Houston–Victoria (Dean's List, 2024).
 
 ## Tools
 
-Python (pandas, NumPy, SciPy, scikit-learn), SQL (SQLite, PostgreSQL, MySQL), Excel, Power BI, Tableau, Git, pytest and GitHub Actions. Methods I use most: walk-forward testing and pre-registration, calibration (Brier score, log loss), Monte Carlo simulation, bootstrap and game-clustered intervals, multiple-testing correction (Holm), regression, and market microstructure measurement (markouts, adverse selection, queue position).
+- **Quant methods:** calibration (Brier score, log loss), Poisson models, digital options, VaR and expected shortfall, Monte Carlo, walk-forward backtesting and pre-registration, game-clustered intervals and Holm correction.
+- **Markets:** order books and market microstructure (markouts, adverse selection, queue position), prediction markets, sportsbook odds, energy futures (CL, RB, HO).
+- **Programming:** Python (pandas, NumPy, SciPy, statsmodels, scikit-learn), SQL, Git, GitHub Actions, Linux, APIs.
 
 ## What I'm looking for
 
-Junior quant trading, trading analyst and quantitative research roles, especially in sports and prediction markets. I'm also interested in physical commodity trading roles, and I build projects for that side of the market too: the physical crude book, export arb, storage carry and petchem work above. I'm based in Houston. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/akila-juan-a9622a203/).
+Quantitative research, trading and sports analytics roles, especially in sports and prediction markets. I'm also interested in commodity trading roles, and I build projects for that side of the market too: the physical crude book, export arb, storage carry and petchem work above. I'm based in Houston. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/akilajuan).
 
 Public portfolio work uses public or clearly synthetic data; it doesn't include any employer or client information. Outside work, I train and compete in Muay Thai.
 
